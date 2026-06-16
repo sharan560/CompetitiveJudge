@@ -1,17 +1,17 @@
-# Judge Proof of Concept (Phase 0)
+# Judge Engine (Backend)
 
-This is the mandatory Phase 0 POC for the Competitive Programming Platform.
-It contains the integrated `ProcessBuilder` execution engine inside Spring Boot.
+This is the fully integrated Spring Boot Judge Engine for the Competitive Programming Platform.
+It uses `ProcessBuilder` to compile and execute submissions natively. To guarantee that `gcc`, `g++`, and `python3` are always available in production, this service is deployed using a custom Docker container.
 
-## Prerequisites
+## Prerequisites (Local Testing)
 - Java 21
 - Maven
-- For full local testing, you need `gcc`, `g++`, and `python` installed and available in your system's PATH.
+- (Optional but recommended) Docker Desktop
 
 ## Endpoints
 
 ### 1. Health Check
-Checks if compilers are available in the system environment.
+Checks if compilers are available in the container environment.
 `GET /health`
 
 ### 2. Test Judge
@@ -28,18 +28,19 @@ Compiles and executes code in a temporary directory and applies timeouts and mem
 }
 ```
 
-## How to Run Locally
-1. Navigate to the `backend` directory.
+## How to Run Locally with Docker (Recommended)
+This method perfectly simulates the production Render environment.
+1. Build the image: `docker build -t cp-judge-backend .`
+2. Run the container: `docker run -p 8080:8080 cp-judge-backend`
+3. The server will be available at `http://localhost:8080`. Try hitting `/health`.
+
+## How to Run Locally without Docker
+1. Ensure `gcc`, `g++`, and `python` are installed and added to your system PATH.
 2. Run `mvn spring-boot:run`.
-3. Test using Postman or `curl`.
 
 ## Deployment to Render
-To verify the Render environment:
-1. Push this `backend` directory to a GitHub repository.
+1. Push this code to your GitHub repository.
 2. Create a new **Web Service** on Render.
-3. Connect the repository.
-4. Set the Environment to `Java`.
-5. Build Command: `mvn clean package`
-6. Start Command: `java -jar target/judge-poc-0.0.1-SNAPSHOT.jar`
-
-After deployment, hit the `/health` endpoint to see which runtimes Render has installed by default.
+3. Connect your repository.
+4. Set the Environment to **Docker**.
+5. Render will automatically detect the `Dockerfile`, build the image with Java, GCC, and Python, and run it.
