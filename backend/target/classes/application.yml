@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: judge-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/cpplatform}
+
+jwt:
+  secret: ${JWT_SECRET:verysecretkeythatshouldbelogatleast256bitslongfortestingpurposes}
+  expiration: 86400000 # 1 day
+  refresh-expiration: 604800000 # 7 days
+
+admin:
+  bootstrap:
+    email: ${ADMIN_EMAIL:admin@cpplatform.com}
+    password: ${ADMIN_PASSWORD:admin123}

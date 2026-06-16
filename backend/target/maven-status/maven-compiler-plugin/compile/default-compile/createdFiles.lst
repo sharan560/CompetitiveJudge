@@ -1,0 +1,11 @@
+com\cpplatform\model\SubmitRequest.class
+com\cpplatform\model\SubmitResponse.class
+com\cpplatform\service\JudgeService.class
+com\cpplatform\model\User.class
+com\cpplatform\repository\UserRepository.class
+com\cpplatform\JudgePocApplication.class
+com\cpplatform\controller\JudgeController.class
+com\cpplatform\service\AdminBootstrapService.class
+com\cpplatform\config\SecurityConfig.class
+com\cpplatform\model\Role.class
+com\cpplatform\service\JudgeService$OutputReader.class
